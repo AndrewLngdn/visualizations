@@ -604,34 +604,34 @@
                                 padding: 5
                             }
                         }
-                    },
-                    plugins: [{
-                        afterDatasetsDraw: (chart) => {
-                            const ctx = chart.ctx;
-                            const meta = chart.getDatasetMeta(0); // gradient dataset
+                    }
+                },
+                plugins: [{
+                    afterDatasetsDraw: (chart) => {
+                        const ctx = chart.ctx;
+                        const meta = chart.getDatasetMeta(0); // gradient dataset
 
-                            if (!meta || !meta.data || meta.data.length === 0) return;
+                        if (!meta || !meta.data || meta.data.length === 0) return;
 
-                            // Get y-position of zero line
-                            const yScale = chart.scales.y;
-                            const zeroY = yScale.getPixelForValue(0);
+                        // Get y-position of zero line
+                        const yScale = chart.scales.y;
+                        const zeroY = yScale.getPixelForValue(0);
 
-                            // Draw vertical line from zero to each gradient point
-                            ctx.save();
-                            ctx.strokeStyle = 'rgba(60, 60, 60, 0.3)';
-                            ctx.lineWidth = 1.5;
+                        // Draw vertical line from zero to each gradient point
+                        ctx.save();
+                        ctx.strokeStyle = 'rgba(60, 60, 60, 0.3)';
+                        ctx.lineWidth = 1.5;
 
-                            meta.data.forEach((point) => {
-                                ctx.beginPath();
-                                ctx.moveTo(point.x, zeroY);
-                                ctx.lineTo(point.x, point.y);
-                                ctx.stroke();
-                            });
+                        meta.data.forEach((point) => {
+                            ctx.beginPath();
+                            ctx.moveTo(point.x, zeroY);
+                            ctx.lineTo(point.x, point.y);
+                            ctx.stroke();
+                        });
 
-                            ctx.restore();
-                        }
-                    }]
-                }
+                        ctx.restore();
+                    }
+                }]
             });
 
             return { optimizer, history, chart, patternKey, pattern };
